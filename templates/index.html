@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRES – Kompresor File</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Kompres file dengan algoritma sendiri</h1>
+    <p class="lead">RLE, Huffman, dan LZ77 ditulis dari nol dengan Python. Hasilnya bisa dikembalikan persis seperti aslinya.</p>
+
+    <div class="panel">
+      <section>
+        <div class="seg-group two" role="radiogroup" aria-label="Aksi">
+          <label class="seg"><input type="radio" name="tab" value="compress" checked><span><b>Kompres</b><small>file atau folder</small></span></label>
+          <label class="seg"><input type="radio" name="tab" value="decompress"><span><b>Dekompres</b><small>.kres .huff .rle</small></span></label>
+        </div>
+      </section>
+
+      <section id="in-compress">
+        <div id="drop" class="drop" tabindex="0" aria-label="Area tarik dan lepas file atau folder">
+          <strong>Tarik file atau folder ke sini</strong>
+          <span>atau pilih lewat tombol</span>
+          <div class="chips">
+            <label class="chip" for="files">Pilih file</label>
+            <label class="chip" for="folder">Pilih folder</label>
+          </div>
+          <input type="file" id="files" multiple hidden>
+          <input type="file" id="folder" webkitdirectory hidden>
+        </div>
+        <ul id="list"></ul>
+        <p id="summary" class="summary"></p>
+      </section>
+
+      <section id="in-decompress" hidden>
+        <div id="drop2" class="drop" tabindex="0" aria-label="Area tarik dan lepas file arsip">
+          <strong>Tarik file .kres / .huff / .rle ke sini</strong>
+          <span>atau pilih lewat tombol</span>
+          <div class="chips"><label class="chip" for="archive">Pilih file arsip</label></div>
+          <input type="file" id="archive" accept=".kres,.huff,.rle" hidden>
+        </div>
+        <p id="archiveName" class="summary"></p>
+      </section>
+
+      <section id="algo-sec">
+        <fieldset>
+          <legend>Algoritma</legend>
+          <div class="seg-group three">
+            <label class="seg"><input type="radio" name="algo" value="rle"><span><b>RLE</b><small>.rle</small></span></label>
+            <label class="seg"><input type="radio" name="algo" value="huffman"><span><b>Huffman</b><small>.huff</small></span></label>
+            <label class="seg"><input type="radio" name="algo" value="lz77" checked><span><b>LZ77</b><small>.kres</small></span></label>
+          </div>
+        </fieldset>
+        <p id="algoHint" class="hint"></p>
+      </section>
+
+      <section>
+        <div id="actions" class="btn-row">
+          <button id="go" class="btn" disabled>Kompres</button>
+          <button id="compare" class="btn ghost" disabled>Bandingkan semua algoritma</button>
+        </div>
+        <p id="status" role="status"></p>
+
+        <div id="result" hidden>
+          <p id="headline" class="headline"></p>
+          <dl id="stats" class="stats"></dl>
+          <div id="bars">
+            <div class="bar-row"><span>Sebelum</span><div class="track"><div class="fill before"></div></div><b id="sizeBefore"></b></div>
+            <div class="bar-row"><span>Sesudah</span><div class="track"><div class="fill after" id="barAfter"></div></div><b id="sizeAfter"></b></div>
+          </div>
+          <a id="download" class="btn dark">Unduh hasil</a>
+        </div>
+
+        <div id="cmp" hidden>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Algoritma</th><th>Ukuran hasil</th><th>Rasio</th><th>Waktu</th></tr></thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
+          </div>
+          <p class="note" id="cmpNote"></p>
+        </div>
+      </section>
+    </div>
+    <p class="note">Rasio kompresi = (1 − ukuran hasil ÷ ukuran asli) × 100%. Nilai negatif berarti file membesar. Batas unggahan <b>{{ max_mb }} MB</b>; untuk file lebih besar gunakan mode CLI.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
